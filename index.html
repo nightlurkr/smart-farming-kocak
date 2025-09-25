@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Farming Dashboard</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- (Opsional) Bootstrap Icons untuk ikon kecil -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body { background: #f5f8fb; }
+    .card { border: 0; box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+    .sensor-title { font-size: .8rem; letter-spacing: .3px; }
+    .sensor-value { font-weight: 700; font-size: 1.35rem; }
+    /* warna strip kiri kartu */
+    .strip-primary   { border-left: .35rem solid #0d6efd; }
+    .strip-success   { border-left: .35rem solid #20c997; }
+    .strip-info      { border-left: .35rem solid #0dcaf0; }
+    .strip-warning   { border-left: .35rem solid #ffc107; }
+    .strip-danger    { border-left: .35rem solid #dc3545; }
+  </style>
+</head>
+<body>
+  <div class="container py-4 py-md-5">
+    <h1 class="mb-4 fw-semibold">Smart Farming</h1>
+
+    <!--
+      Grid otomatis:
+      - 1 kolom di layar kecil
+      - 2 kolom di ≥sm
+      - 3 kolom di ≥lg
+      - 4 kolom di ≥xl
+      - 5 kolom di ≥xxl (mirip contoh)
+    -->
+    <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 row-cols-xxl-5">
+
+      <!-- Kelembaban (RH) -->
+      <div class="col">
+        <div class="card strip-primary h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="text-primary sensor-title fw-semibold">KELEMBABAN (RH)</div>
+              <i class="bi bi-sliders text-secondary-50"></i>
+            </div>
+            <div class="sensor-value text-primary mt-2">54 %</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TDS -->
+      <div class="col">
+        <div class="card strip-success h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="text-success sensor-title fw-semibold">TDS</div>
+              <i class="bi bi-sliders"></i>
+            </div>
+            <div class="sensor-value mt-2">400 ppm</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kekeruhan (TURBID) dengan progress -->
+      <div class="col">
+        <div class="card strip-info h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="text-info sensor-title fw-semibold">KEKERUHAN (TURBID)</div>
+              <i class="bi bi-sliders"></i>
+            </div>
+            <div class="d-flex align-items-center gap-2 mt-2">
+              <div class="sensor-value mb-0">18 NTU</div>
+            </div>
+            <div class="progress mt-2" role="progressbar" aria-label="Turbiditas" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar bg-info" style="width: 35%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Temperatur Air (WTEMP) -->
+      <div class="col">
+        <div class="card strip-warning h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="text-warning sensor-title fw-semibold">TEMPERATUR AIR (WTEMP)</div>
+              <i class="bi bi-sliders"></i>
+            </div>
+            <div class="sensor-value mt-2">25 C</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aliran Air (WFLOW) -->
+      <div class="col">
+        <div class="card strip-danger h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="text-danger sensor-title fw-semibold">ALIRAN AIR (WFLOW)</div>
+              <i class="bi bi-sliders"></i>
+            </div>
+            <div class="sensor-value mt-2">34</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Oksigen Terlarut -->
+      <div class="col">
+        <div class="card strip-primary h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="text-primary sensor-title fw-semibold">OKSIGEN TERLARUT (DISS.OXYGEN)</div>
+              <i class="bi bi-sliders"></i>
+            </div>
+            <div class="sensor-value mt-2">10 ppm</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Intensitas Cahaya (LUX) -->
+      <div class="col">
+        <div class="card strip-success h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="text-success sensor-title fw-semibold">INTENSITAS CAHAYA (LUX)</div>
+              <i class="bi bi-sliders"></i>
+            </div>
+            <div class="sensor-value mt-2">100 Lux</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Temperatur Udara (AMTEMP) + progress -->
+      <div class="col">
+        <div class="card strip-info h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="text-info sensor-title fw-semibold">TEMPERATUR UDARA (AMTEMP)</div>
+              <i class="bi bi-sliders"></i>
+            </div>
+            <div class="sensor-value mt-2">34 C</div>
+            <div class="progress mt-2" role="progressbar" aria-label="Suhu udara" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar" style="width: 55%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EC -->
+      <div class="col">
+        <div class="card strip-warning h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="text-warning sensor-title fw-semibold">EC</div>
+              <i class="bi bi-sliders"></i>
+            </div>
+            <div class="sensor-value mt-2">2</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- pH -->
+      <div class="col">
+        <div class="card strip-danger h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="text-danger sensor-title fw-semibold">PH</div>
+              <i class="bi bi-sliders"></i>
+            </div>
+            <div class="sensor-value mt-2">7.1</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
